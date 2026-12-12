@@ -1,93 +1,80 @@
-# Nexora Frontend — Setup (Windows CMD)
+# Nexora Frontend: Setup (Windows CMD)
 
-This is the frontend-only starter for Nexora (Next.js 16, React 19, TypeScript,
-Tailwind CSS v4, shadcn/ui, Geist). It has no backend, database connection,
-authentication logic or environment variables. Every `/dashboard` route is a
-placeholder until its phase is built.
+Frontend-only Nexora app: Next.js 16, React 19, TypeScript (strict), Tailwind CSS v4,
+shadcn/ui, Geist. It runs entirely on **mock data**: there is no backend, database,
+real authentication or environment variables. Changes you make in the UI (creating a
+project, moving a task, recording a payment) live in browser memory and reset on refresh.
 
-All commands below are for **Windows Command Prompt (cmd.exe)**.
+All commands are for **Windows Command Prompt (cmd.exe)**. Requirements: Node.js **20.9+**
+(22 LTS is fine) and npm 10+. Check with `node -v` and `npm -v`.
 
-## 0. Requirements
+## 1. Extract into the Nexora repository root
 
-```cmd
-node -v
-npm -v
-```
-
-You need Node.js **20.9 or newer** (22 LTS is fine) and npm 10 or newer.
-
-## 1. Extract the ZIP into the Nexora root directory
-
-The ZIP contains a single top-level `web\` folder. Extract it into the
-repository root so it lands in `E:\project file\nexora\web`.
-
-First look at what is there, because extraction overwrites files that have the
-same name without asking:
+The ZIP has a single top-level `web\` folder. Extracting **overwrites files with the same
+name inside `web\`**, so check what is there first:
 
 ```cmd
 cd /d "E:\project file\nexora"
 git status --short
-dir web
 ```
 
-`git status --short` should print nothing and `web` should hold only an empty
-`src` folder. If it holds anything else, stop and check before extracting.
-
-Extract (`tar` is built into Windows 10 1803+ and Windows 11). Change the path
-if the ZIP is not in your Downloads folder:
+Commit or stash anything in `web\` you want to keep, then extract (`tar` is built into
+Windows 10 1803+ and Windows 11; change the path if the ZIP is not in Downloads):
 
 ```cmd
-cd /d "E:\project file\nexora"
-tar -xf "%USERPROFILE%\Downloads\nexora-frontend-starter.zip"
+tar -xf "%USERPROFILE%\Downloads\nexora-frontend-complete.zip"
 ```
 
-Confirm that only `web\` changed and that nothing else in the repository was
-touched (the second command must print nothing):
+A ZIP can't delete files, so remove the one placeholder component the new pages replaced
+(optional but tidy; nothing imports it any more). Empty `.gitkeep` files that used to hold
+folders open can stay or go:
+
+```cmd
+del "web\src\components\shared\route-placeholder.tsx"
+```
+
+Confirm that only `web\` changed (the second command must print nothing):
 
 ```cmd
 git status --short
 git diff --stat -- docs api AGENTS.md README.md .gitignore
 ```
 
-## 2. Enter the web directory
+## 2. Install dependencies
 
 ```cmd
 cd /d "E:\project file\nexora\web"
-```
-
-## 3. Install dependencies
-
-```cmd
 npm install
 ```
 
-## 4. Start the development server
+## 3. Start the development server
 
 ```cmd
 npm run dev
 ```
 
-## 5. Open the application in the browser
+## 4. Open it in the browser
 
-With the server running, open this in your browser (or run the second command
-from a new Command Prompt window):
+Open `http://localhost:3000` (or run `start http://localhost:3000` from another window).
+If port 3000 is busy use `npm run dev -- -p 3001`. Stop the server with `Ctrl+C`.
 
-```text
-http://localhost:3000
-```
+Good places to start:
 
-```cmd
-start http://localhost:3000
-```
+| What | URL |
+|---|---|
+| Landing page, Pricing | `/`, `/pricing` |
+| Sign in, Register, Forgot / Reset password | `/login`, `/register`, `/forgot-password`, `/reset-password` |
+| Dashboard | `/dashboard/overview` |
+| Projects, Tasks (Kanban), Clients, Team | `/dashboard/projects`, `/tasks`, `/clients`, `/team` |
+| Invoices, Reports, Notifications, Settings | `/dashboard/invoices`, `/reports`, `/notifications`, `/settings` |
 
-Useful routes: `/`, `/pricing`, `/login`, `/register`, `/forgot-password`,
-`/reset-password`, and `/dashboard` (redirects to `/dashboard/overview`).
-Press `Ctrl+C` in the Command Prompt window to stop the server. If port 3000 is
-busy, run `npm run dev -- -p 3001` and open `http://localhost:3001` instead.
+Demo tips: press `Ctrl+K` for search; use the **New** menu in the top bar to create
+records; sign in with `fail@nexora.test` to see the login error state (any other valid
+email and password signs in); open an invoice and use **Print / Save as PDF**.
 
-## 6. Run the checks
+## 5. Run the checks
 
-Run these from `E:\project file\nexora\web`:
+From `E:\project file\nexora\web`:
 
 ```cmd
 npx tsc --noEmit
@@ -95,20 +82,14 @@ npm run lint
 npm run build
 ```
 
-Each command should finish without errors. To try the production build locally
-after `npm run build`:
-
-```cmd
-npm run start
-```
+All three should finish without errors. To try the production build: `npm run start`.
 
 ## Notes
 
-- **`web\AGENTS.md`** is generated by Next.js (it holds Next.js agent rules). It
-  is scoped to `web\` and does not replace the root `AGENTS.md`. `npm run dev`
-  re-creates it if you delete it. Review it before committing.
-- **Geist** is bundled in `src\fonts` (SIL Open Font License, see
-  `src\fonts\LICENSE.txt`) and loaded with `next/font/local`, so no network
-  access is needed to build.
-- **`.gitignore`** inside `web\` already excludes `node_modules`, `.next` and
-  `.env*` files.
+- **Data model:** `src\types\domain` mirrors the approved `docs\database-design.md`
+  (`_id`, enums, integer minor-unit money). Mock data lives in `src\services\mock` and is
+  read only through `src\services`, the single place a real API would replace later.
+- **`web\AGENTS.md`** is generated by Next.js. It is scoped to `web\` and does not replace
+  the root `AGENTS.md`. `npm run dev` re-creates it if you delete it.
+- **Geist** is bundled in `src\fonts` (SIL Open Font License) and loaded with
+  `next/font/local`, so builds need no network access.

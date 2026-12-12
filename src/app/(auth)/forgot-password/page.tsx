@@ -1,9 +1,14 @@
 import type { Metadata } from "next"
 
-import { RoutePlaceholder } from "@/components/shared/route-placeholder"
+import { AuthShell } from "@/components/layouts/auth-shell"
+import { ForgotPasswordForm } from "@/features/auth/components/forgot-password-form"
 
 export const metadata: Metadata = { title: "Forgot password" }
 
-export default function Page() {
-  return <RoutePlaceholder title="Forgot password" phase="Phase 2" />
+export default function ForgotPasswordPage() {
+  return (
+    <AuthShell title="Forgot your password?" description="Enter your email and we'll send you a reset link.">
+      <ForgotPasswordForm />
+    </AuthShell>
+  )
 }

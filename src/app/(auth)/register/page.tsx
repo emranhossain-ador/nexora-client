@@ -1,9 +1,14 @@
 import type { Metadata } from "next"
 
-import { RoutePlaceholder } from "@/components/shared/route-placeholder"
+import { AuthShell } from "@/components/layouts/auth-shell"
+import { RegisterForm } from "@/features/auth/components/register-form"
 
 export const metadata: Metadata = { title: "Create account" }
 
-export default function Page() {
-  return <RoutePlaceholder title="Create account" phase="Phase 2" />
+export default function RegisterPage() {
+  return (
+    <AuthShell title="Create your account" description="Start a free workspace in under a minute. No credit card needed.">
+      <RegisterForm />
+    </AuthShell>
+  )
 }

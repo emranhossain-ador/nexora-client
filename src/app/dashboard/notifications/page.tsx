@@ -1,9 +1,10 @@
 import type { Metadata } from "next"
 
-import { RoutePlaceholder } from "@/components/shared/route-placeholder"
+import { NotificationsView } from "@/features/notifications/notifications-view"
 
 export const metadata: Metadata = { title: "Notifications" }
 
-export default function Page() {
-  return <RoutePlaceholder title="Notifications" phase="Phase 6" />
+/** Data comes from NotificationsProvider in the dashboard layout so the bell and this page share state. */
+export default function NotificationsPage() {
+  return <NotificationsView />
 }

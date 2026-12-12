@@ -1,9 +1,14 @@
 import type { Metadata } from "next"
 
-import { RoutePlaceholder } from "@/components/shared/route-placeholder"
+import { AuthShell } from "@/components/layouts/auth-shell"
+import { LoginForm } from "@/features/auth/components/login-form"
 
 export const metadata: Metadata = { title: "Sign in" }
 
-export default function Page() {
-  return <RoutePlaceholder title="Sign in" phase="Phase 2" />
+export default function LoginPage() {
+  return (
+    <AuthShell title="Welcome back" description="Sign in to your Nexora workspace.">
+      <LoginForm />
+    </AuthShell>
+  )
 }

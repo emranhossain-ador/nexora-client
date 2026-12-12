@@ -1,9 +1,11 @@
 import type { Metadata } from "next"
 
-import { RoutePlaceholder } from "@/components/shared/route-placeholder"
+import { ClientsView } from "@/features/clients/components/clients-view"
+import { getActiveOrganization, getClients, getCurrentUser } from "@/services"
 
 export const metadata: Metadata = { title: "Clients" }
 
-export default function Page() {
-  return <RoutePlaceholder title="Clients" phase="Phase 5" />
+export default async function ClientsPage() {
+  const [clients, org, user] = await Promise.all([getClients(), getActiveOrganization(), getCurrentUser()])
+  return <ClientsView initialClients={clients} defaultCurrency={org.defaultCurrency} currentUserId={user._id} />
 }
